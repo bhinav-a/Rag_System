@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-03-08T22:42:23.309422",
+  "total_questions": 35,
+  "similarity_threshold": 0.6,
+  "accuracy": 0.7429,
+  "avg_similarity": 0.6667,
+  "avg_keyword_overlap": 0.3461,
+  "details": [
+    {
+      "question": "What is the main goal of the transformer-based inpainting method proposed in 2603.pdf?",
+      "expected": "The method aims to complete missing textures in rendered images from sparse multi-camera 3D streaming setups using a novel multi-view aware transformer-based inpainting network as a post-processing step.",
+      "predicted": "Based on the provided context, the main goal of the transformer-based inpainting method proposed in 2603.pdf is to correct errors and infer complete output frames by leveraging both the available data and information from previous frames, which are referred to as the \"context input\". This goal is stated in Chunk 3, where it is mentioned that the inpainting model aims to correct inaccuracies in novel views and infer complete output frames by leveraging both the available data and information from previous frames.",
+      "source_doc": "2603.pdf",
+      "similarity": 

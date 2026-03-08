@@ -1,0 +1,177 @@
+[
+    {
+        "question": "What is the main goal of the transformer-based inpainting method proposed in 2603.pdf?",
+        "answer": "The method aims to complete missing textures in rendered images from sparse multi-camera 3D streaming setups using a novel multi-view aware transformer-based inpainting network as a post-processing step.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What type of embeddings does the inpainting method use to ensure consistency across frames?",
+        "answer": "It uses spatio-temporal embeddings to ensure consistency across frames while preserving fine details.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What strategy does the inpainting model use to balance inference speed and quality?",
+        "answer": "It uses an adaptive patch selection strategy and a top-k filtering mechanism to balance inference speed and quality, allowing real-time performance.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What dataset was used to train the transformer-based inpainting model?",
+        "answer": "The model was trained on a subset of the DNARendering dataset, with 72 scenes for training and 7 scenes for evaluation.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What is the reference 3D streaming method used in the inpainting paper's evaluation?",
+        "answer": "RIFTCast is used as the reference 3D streaming method, which utilizes foreground masks to build a visual hull as the geometry proxy.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What are the three baseline inpainting methods compared against in the 2603 paper?",
+        "answer": "The three baseline methods are DSTT, FuseFormer, and E2FGVI, which were adapted for online use by Thiry et al.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What FPS does the proposed inpainting method achieve compared to baselines?",
+        "answer": "The proposed method achieves 41.55 FPS, significantly outperforming all baselines which range from about 0.76 to 13.68 FPS.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What are the image quality metrics used to evaluate the inpainting method?",
+        "answer": "The metrics used are PSNR (Peak Signal-to-Noise Ratio), SSIM (Structural Similarity Index), LPIPS (Learned Perceptual Image Patch Similarity), and VFID (Video Frechet Inception Distance).",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What loss functions are used to train the inpainting model?",
+        "answer": "The model is trained with a combination of an L1 image loss (inside and outside the inpainted region) and an adversarial loss using a GAN formulation.",
+        "source_doc": "2603.pdf"
+    },
+    {
+        "question": "What is FaceCam and what problem does it solve?",
+        "answer": "FaceCam is a system that generates portrait videos with precise camera control from a single input video and a target camera trajectory, overcoming the scale ambiguity problem in existing camera control methods.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What is the key innovation in FaceCam's camera representation?",
+        "answer": "FaceCam introduces a scale-aware camera representation using facial landmarks as image-space point correspondences, which resolves monocular scale ambiguity without relying on 3D priors.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What are the two data generation strategies introduced by FaceCam?",
+        "answer": "FaceCam introduces synthetic camera motion (zoom and pan) and multi-shot stitching, which combines clips from different camera poses to simulate viewpoint changes.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What video foundation model does FaceCam build upon?",
+        "answer": "FaceCam builds upon the open-source Wan video foundation model for conditional video generation.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "How many training videos does FaceCam use and from what sources?",
+        "answer": "FaceCam uses approximately 9.1K videos total: about 8.9K generated from NeRSemble multi-view studio captures and about 200 in-the-wild videos.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What datasets are used to evaluate FaceCam?",
+        "answer": "FaceCam is evaluated on the studio-captured Ava-256 dataset (with ground-truth multi-view cameras) and 100 in-the-wild portrait videos with 10 canonical camera motions.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What are the two baseline methods compared with FaceCam?",
+        "answer": "The two baselines are ReCamMaster (a scene-agnostic camera parameters conditioning approach) and TrajectoryCrafter (a reconstruction-based approach using dynamic point clouds).",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What metric does FaceCam use for identity preservation?",
+        "answer": "FaceCam uses ArcFace similarity score for measuring identity preservation in the generated videos.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What is the main limitation of FaceCam?",
+        "answer": "FaceCam cannot handle views where the camera rotates to the back of the head, since facial landmarks can only be detected when facial features are visible.",
+        "source_doc": "FaceCam.pdf"
+    },
+    {
+        "question": "What is POET-X and what problem does it address?",
+        "answer": "POET-X is a scalable and memory-efficient variant of POET that performs orthogonal equivalence transformations with significantly reduced computational cost, enabling pretraining of billion-parameter LLMs on a single GPU.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "What are the key memory reduction strategies used in POET-X?",
+        "answer": "POET-X uses an input-centric implementation (instead of weight-centric), parallel batch-wise computation for block-diagonal matrices, efficient Cayley-Neumann parameterization storing only upper-triangular parts of skew-symmetric matrices, and gradient checkpointing.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "What is the memory improvement of POET-X over original POET?",
+        "answer": "POET-X achieves 3x GPU memory reduction and 8x runtime speedup compared to the original POET without sacrificing training stability.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "What is the difference between POET-Xfast and POET-Xmem?",
+        "answer": "POET-Xfast follows standard Autograd logic saving an additional activation tensor during forward pass, while POET-Xmem uses gradient checkpointing to recompute the tensor on-the-fly during backward pass, making it more memory-efficient but slightly slower.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "What dataset is used for pretraining experiments in POET-X?",
+        "answer": "The C4 (Colossal Clean Crawled Corpus) dataset is used for all pretraining experiments in POET-X.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "How does POET-X compare to AdamW in terms of validation perplexity?",
+        "answer": "POET-Xb=512 achieves a validation perplexity of 12.05 compared to AdamW's 12.69, offering better performance with significantly lower memory usage.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "What GPU hardware is used for POET-X experiments?",
+        "answer": "NVIDIA H100 GPUs with 80GB memory are used, with experiments scaling from 1 to 64 GPUs across multiple nodes interconnected via InfiniBand.",
+        "source_doc": "PoetX.pdf"
+    },
+    {
+        "question": "What are the two phenomena studied in the Sparse Sink paper?",
+        "answer": "The paper studies massive activations (where a small number of tokens exhibit extreme outliers in a few channels) and attention sinks (where certain tokens attract disproportionate attention mass regardless of semantic relevance).",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What is the key finding about the co-occurrence of massive activations and attention sinks?",
+        "answer": "The co-occurrence is largely an architectural artifact of modern Transformer design (specifically the pre-norm configuration), not an inherent property, and the two phenomena serve related but distinct functions.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What are spike tokens and what types of tokens typically become spike tokens?",
+        "answer": "Spike tokens are tokens that exhibit massive activations. They are almost exclusively the first tokens in a sequence or delimiter tokens like periods and newlines.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What is the role of step-up and step-down blocks in massive activations?",
+        "answer": "Step-up blocks are early blocks that inject extreme values into hidden representations creating massive activations, while step-down blocks near the end neutralize them by injecting values with opposite sign.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "How does RMSNorm transform spike tokens to enable attention sinks?",
+        "answer": "RMSNorm transforms spike tokens into sparse, bounded, and nearly constant input vectors, enabling sink formation by confining their key vectors to a low-dimensional subspace.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What normalization techniques can suppress massive activations without destroying attention sinks?",
+        "answer": "Sandwich normalization (adding extra RMSNorm at block output), QKNorm, and DynamicTanh can suppress massive activations while preserving attention sinks.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What architectural factor most strongly governs sink emergence?",
+        "answer": "Head dimension is the dominant architectural factor governing sink emergence; larger head dimensions expand the attention subspace sufficiently to cleanly separate sink keys from non-sink keys.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "How does conditional gating affect attention sinks?",
+        "answer": "Conditional gating (where the gate depends on the current representation) eliminates the need for attention sinks, suggesting that sinks function as a learned workaround for implicit input-dependent gating.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What is the relationship between training context length and attention sinks?",
+        "answer": "Attention sinks are fundamentally a byproduct of short-context training. Removing short contexts from training causes the sink ratio to collapse dramatically, confirming that sinks primarily facilitate local prediction.",
+        "source_doc": "Sparse Sink.pdf"
+    },
+    {
+        "question": "What is the SwiGLU feed-forward block's role in massive activations according to the Sparse Sink paper?",
+        "answer": "The SwiGLU-based feed-forward block functions as a directional quadratic amplifier, producing massive activations when a token's representation aligns with a common trigger direction determined by high-gain quadratic forms in the weight matrices.",
+        "source_doc": "Sparse Sink.pdf"
+    }
+]
