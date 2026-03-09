@@ -54,7 +54,7 @@ def create_vector_store(chunks):
     return collection
 
 
-def vector_search(collection, query, top_k=15):
+def vector_search(collection, query, top_k=20):
     """
     Performs semantic vector search.
     Increased default top_k to 10 for better recall.

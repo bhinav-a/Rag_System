@@ -33,4 +33,4 @@ from generator import generate_answer
 def run_rag(collection, bm25, chunks, query):
     top_chunks = retrieve_and_rerank(collection, bm25, chunks, query)
     answer = generate_answer(query, top_chunks)
-    return answer
+    return answer, top_chunks

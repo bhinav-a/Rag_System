@@ -9,6 +9,9 @@ def generate_answer(query, top_chunks):
 
     prompt = f"""You are a helpful assistant. Answer the question based on the provided context.
 Use the context to synthesize a clear, accurate answer. You may combine information from multiple chunks.
+Answer using phrases directly from the context where possible.
+Avoid unnecessary rephrasing.
+Be concise.
 
 If the context does not contain any relevant information to answer the question, reply with:
 "Insufficient information in knowledge base."

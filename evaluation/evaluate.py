@@ -27,6 +27,20 @@ def keyword_overlap(expected, predicted):
         return 0.0
     return len(expected_words & predicted_words) / len(expected_words)
 
+
+def faithfulness_score(answer, retrieved_chunks):
+    """
+    Simple grounding check:
+    Measures how much of answer appears in retrieved context.
+    """
+    context_text = " ".join([chunk["content"].lower() for chunk in retrieved_chunks])
+    answer_words = set(answer.lower().split())
+
+    if not answer_words:
+        return 0.0
+
+    supported = sum(1 for word in answer_words if word in context_text)
+    return supported / len(answer_words)
 def evaluate():
     with open("evaluation/golden_dataset.json", "r") as f:
         dataset = json.load(f)
@@ -45,8 +59,8 @@ def evaluate():
     results = []
 
     for i, item in enumerate(dataset):
-        predicted = run_rag(collection, bm25, chunks, item["question"])
-
+        predicted, retrieved_chunks = run_rag(collection, bm25, chunks, item["question"])
+        faith_score = faithfulness_score(predicted, retrieved_chunks)
         # Compute semantic similarity
         emb_expected = sim_model.encode(item["answer"], normalize_embeddings=True)
         emb_predicted = sim_model.encode(predicted, normalize_embeddings=True)
@@ -55,7 +69,12 @@ def evaluate():
         # Compute keyword overlap
         kw_score = keyword_overlap(item["answer"], predicted)
 
-        is_correct = sim_score >= SIMILARITY_THRESHOLD
+        is_correct = (
+        sim_score >= 0.6
+        and kw_score >= 0.25
+        and faith_score >= 0.5
+        )
+
         if is_correct:
             correct += 1
 
@@ -96,28 +115,14 @@ def evaluate():
     print(f"  Avg Keyword Overlap:  {avg_kw:.2%}")
     print(f"=" * 60)
 
-    # Save detailed results
-    os.makedirs("evaluation", exist_ok=True)
+    MIN_ACCEPTABLE_ACCURACY = 0.75
 
-    # Convert possible numpy types to native Python types
-    def safe_float(x):
-        if isinstance(x, (np.float32, np.float64)):
-            return float(x)
-        return x
-
-    output = {
-        "timestamp": datetime.now().isoformat(),
-        "total_questions": len(dataset),
-        "similarity_threshold": float(SIMILARITY_THRESHOLD),
-        "accuracy": round(float(accuracy), 4),
-        "avg_similarity": round(float(avg_sim), 4),
-        "avg_keyword_overlap": round(float(avg_kw), 4),
-    }
-
-    with open("evaluation/eval_results.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
-
-    print("\nDetailed results saved to evaluation/eval_results.json")
+    if accuracy < MIN_ACCEPTABLE_ACCURACY:
+        print("\n❌ Evaluation failed. Accuracy below threshold.")
+        exit(1)
+    else:
+        print("\n✅ Evaluation passed.")
+        exit(0)
 
 if __name__ == "__main__":
     evaluate()

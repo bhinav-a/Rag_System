@@ -29,7 +29,7 @@ def clean_text(text):
 
 tokenizer = AutoTokenizer.from_pretrained("sentence-transformers/all-MiniLM-L6-v2")
 
-def chunk_text(text, chunk_size=200, overlap=50):
+def chunk_text(text, chunk_size=500, overlap=150):
     tokens = tokenizer.encode(text)
     chunks = []
 
